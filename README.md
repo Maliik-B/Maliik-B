@@ -1,9 +1,55 @@
 # Hi, I'm Maliik
 
-Gameplay programmer and full-stack engineer. I design the systems I build: multiplayer and roguelike games, and production software in TypeScript.
+Full-stack engineer and gameplay programmer. I design the systems I build: production software in TypeScript, and multiplayer and roguelike games.
 
-- **Hiring for games?** Start with [Engineer's Gauntlet](https://github.com/Maliik-B/dst-engineers-gauntlet) (netcode, with measurements), [RogueEr](https://github.com/Maliik-B/RogueEr) (a multiplayer rules engine) and [Mythworn](https://github.com/Maliik-B/Mythworn) (combat systems and balance).
 - **Hiring for software?** Start with [Nibble](https://trynibble.app) (a production platform I run) and my [merged fixes in react-email](https://github.com/resend/react-email/pulls?q=is%3Apr+author%3AMaliik-B+is%3Amerged).
+- **Hiring for games?** Start with [Engineer's Gauntlet](https://github.com/Maliik-B/dst-engineers-gauntlet) (netcode, with measurements), [RogueEr](https://github.com/Maliik-B/RogueEr) (a multiplayer rules engine) and [Mythworn](https://github.com/Maliik-B/Mythworn) (combat systems and balance).
+
+## Software
+
+### Nibble: Food & Product Safety Platform
+
+**[trynibble.app](https://trynibble.app)** | Android app in closed testing on Google Play
+
+A production PWA that aggregates food, drug, device, product, and vehicle recalls from government agencies in 11 countries and the EU. Users get personalized safety alerts based on dietary needs, allergies, and location.
+
+- **Frontend:** React + TypeScript, 14 languages, Capacitor for Android
+- **Backend:** Express.js API with 40 automated ingestion pipelines sourcing data from 33 government agencies, including FDA, Health Canada, FSANZ, TGA and the EU's Safety Gate and RASFF
+- **Data:** PostgreSQL via Supabase, full keyword extraction and classification
+- **Monetization:** Stripe + RevenueCat (subscription model)
+
+`40 data pipelines` | `11 countries and the EU` | `14 languages`
+
+*Private repository, available for code walkthrough in interviews.*
+
+---
+
+### [Waypoint IEP Server](https://github.com/Maliik-B/waypoint-mcp): MCP Server for Education
+
+An MCP server that helps teachers differentiate instruction for students with Individualized Education Programs (IEPs). Given a lesson and a student's IEP, the server provides Claude with structured context to produce specific, actionable instructional modifications.
+
+- TypeScript, Model Context Protocol (official TypeScript SDK)
+- Accommodation matrices and lesson modifications for one anonymized student's IEP, over resource URIs designed for more
+- Structured IEP data parsing, lesson plan analysis, and self-regulation checkpoints
+- Built for the [Waypoint Learning Challenge](https://github.com/igoldstein19/waypoint-challenge)
+
+`10 tools` | `12 resources` | `6 prompts`
+
+---
+
+## Open Source
+
+**[resend/react-email](https://github.com/resend/react-email/pulls?q=is%3Apr+author%3AMaliik-B+is%3Amerged)**, contributor. Six merged fixes, each with tests:
+
+- Five in the Tailwind component, which turns classes into CSS that email clients accept. Two make theme values and variable fallbacks resolve correctly ([#3933](https://github.com/resend/react-email/pull/3933), [#3937](https://github.com/resend/react-email/pull/3937)). Two stop Gmail from throwing styles away over a shadow color it can't read ([#3951](https://github.com/resend/react-email/pull/3951), [#3954](https://github.com/resend/react-email/pull/3954)). One stops a shadow color it can't convert from breaking the whole render ([#3988](https://github.com/resend/react-email/pull/3988)).
+- One in the preview server: uploading a template updates the existing one instead of creating a duplicate ([#3572](https://github.com/resend/react-email/pull/3572)).
+
+**Supabase**
+
+- **[supabase/postgres-meta #1085](https://github.com/supabase/postgres-meta/pull/1085)**: A fix so NOT NULL json/jsonb columns generate as `NonNullable<Json>`, ported with credit into **[supabase/sdk #125](https://github.com/supabase/sdk/pull/125)** (merged Aug 31 2026) when type generation moved to the shared `@supabase/postgrest-typegen` package.
+- **[supabase/postgres-meta #1083](https://github.com/supabase/postgres-meta/pull/1083)** and **[supabase/supabase-js #2461](https://github.com/supabase/supabase-js/pull/2461)**: A `bigint_as` type-generation option for int8/numeric columns, so values past 2^53 stay lossless. Reshaped in review with a Supabase maintainer. #1083 was closed Sep 7 2026 when type generation moved out of postgres-meta; the end-to-end int8 precision test in #2461 is open.
+
+---
 
 ## Games
 
@@ -61,52 +107,6 @@ A roguelite deckbuilder where you interrogate AI opponents. With your own free G
 - All visuals hand-built in CSS/SVG, audio synthesized via Web Audio, CSP locked to Google only
 
 `React 19` | `TypeScript` | `Gemini API` | `shipped`
-
----
-
-## Software
-
-### Nibble: Food & Product Safety Platform
-
-**[trynibble.app](https://trynibble.app)** | Android app in closed testing on Google Play
-
-A production PWA that aggregates food, drug, device, product, and vehicle recalls from government agencies in 11 countries and the EU. Users get personalized safety alerts based on dietary needs, allergies, and location.
-
-- **Frontend:** React + TypeScript, 14 languages, Capacitor for Android
-- **Backend:** Express.js API with 40 automated ingestion pipelines sourcing data from FDA, Health Canada, FSANZ, TGA, EU Safety Gate, RASFF, and 30+ other agencies
-- **Data:** PostgreSQL via Supabase, full keyword extraction and classification
-- **Monetization:** Stripe + RevenueCat (subscription model)
-
-`40 data pipelines` | `11 countries and the EU` | `14 languages`
-
-*Private repository, available for code walkthrough in interviews.*
-
----
-
-### [Waypoint IEP Server](https://github.com/Maliik-B/waypoint-mcp): MCP Server for Education
-
-An MCP server that helps teachers differentiate instruction for students with Individualized Education Programs (IEPs). Given a lesson and a student's IEP, the server provides Claude with structured context to produce specific, actionable instructional modifications.
-
-- TypeScript, Model Context Protocol (official TypeScript SDK)
-- Accommodation matrices and lesson modifications for one anonymized student's IEP, over resource URIs designed for more
-- Structured IEP data parsing, lesson plan analysis, and self-regulation checkpoints
-- Built for the [Waypoint Learning Challenge](https://github.com/igoldstein19/waypoint-challenge)
-
-`10 tools` | `12 resources` | `6 prompts`
-
----
-
-## Open Source
-
-**[resend/react-email](https://github.com/resend/react-email/pulls?q=is%3Apr+author%3AMaliik-B+is%3Amerged)**, contributor. Six merged fixes, each with tests:
-
-- Five in the Tailwind component, which turns classes into CSS that email clients accept. Two make theme values and variable fallbacks resolve correctly ([#3933](https://github.com/resend/react-email/pull/3933), [#3937](https://github.com/resend/react-email/pull/3937)). Two stop Gmail from throwing styles away over a shadow color it can't read ([#3951](https://github.com/resend/react-email/pull/3951), [#3954](https://github.com/resend/react-email/pull/3954)). One stops a shadow color it can't convert from breaking the whole render ([#3988](https://github.com/resend/react-email/pull/3988)).
-- One in the preview server: uploading a template updates the existing one instead of creating a duplicate ([#3572](https://github.com/resend/react-email/pull/3572)).
-
-**Supabase**
-
-- **[supabase/postgres-meta #1085](https://github.com/supabase/postgres-meta/pull/1085)**: A fix so NOT NULL json/jsonb columns generate as `NonNullable<Json>`, ported with credit into **[supabase/sdk #125](https://github.com/supabase/sdk/pull/125)** (merged Aug 31 2026) when type generation moved to the shared `@supabase/postgrest-typegen` package.
-- **[supabase/postgres-meta #1083](https://github.com/supabase/postgres-meta/pull/1083)** and **[supabase/supabase-js #2461](https://github.com/supabase/supabase-js/pull/2461)**: A `bigint_as` type-generation option for int8/numeric columns, so values past 2^53 stay lossless. Reshaped in review with a Supabase maintainer. #1083 was closed Sep 7 2026 when type generation moved out of postgres-meta; the end-to-end int8 precision test in #2461 is open.
 
 ---
 
