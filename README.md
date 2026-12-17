@@ -70,14 +70,14 @@ A roguelite deckbuilder where you interrogate AI opponents. With your own free G
 
 **[trynibble.app](https://trynibble.app)** | Android app in closed testing on Google Play
 
-A production PWA that aggregates food, drug, device, product, and vehicle recalls from government agencies across 13 countries. Users get personalized safety alerts based on dietary needs, allergies, and location.
+A production PWA that aggregates food, drug, device, product, and vehicle recalls from government agencies in 11 countries and the EU. Users get personalized safety alerts based on dietary needs, allergies, and location.
 
 - **Frontend:** React + TypeScript, 14 languages, Capacitor for Android
-- **Backend:** Express.js API with 48 automated ingestion pipelines sourcing data from FDA, Health Canada, FSANZ, TGA, EU Safety Gate, RASFF, and 30+ other agencies
+- **Backend:** Express.js API with 40 automated ingestion pipelines sourcing data from FDA, Health Canada, FSANZ, TGA, EU Safety Gate, RASFF, and 30+ other agencies
 - **Data:** PostgreSQL via Supabase, full keyword extraction and classification
 - **Monetization:** Stripe + RevenueCat (subscription model)
 
-`48 data pipelines` | `13 countries` | `14 languages`
+`40 data pipelines` | `11 countries and the EU` | `14 languages`
 
 *Private repository, available for code walkthrough in interviews.*
 
@@ -98,9 +98,9 @@ An MCP server that helps teachers differentiate instruction for students with In
 
 ## Open Source
 
-**[resend/react-email](https://github.com/resend/react-email/pulls?q=is%3Apr+author%3AMaliik-B+is%3Amerged)**, contributor. Five merged fixes, each with tests:
+**[resend/react-email](https://github.com/resend/react-email/pulls?q=is%3Apr+author%3AMaliik-B+is%3Amerged)**, contributor. Six merged fixes, each with tests:
 
-- Four in the Tailwind component, which turns classes into CSS that email clients accept. Two make theme values and variable fallbacks resolve correctly ([#3933](https://github.com/resend/react-email/pull/3933), [#3937](https://github.com/resend/react-email/pull/3937)). Two stop Gmail from throwing styles away over a shadow color it can't read ([#3951](https://github.com/resend/react-email/pull/3951), [#3954](https://github.com/resend/react-email/pull/3954)).
+- Five in the Tailwind component, which turns classes into CSS that email clients accept. Two make theme values and variable fallbacks resolve correctly ([#3933](https://github.com/resend/react-email/pull/3933), [#3937](https://github.com/resend/react-email/pull/3937)). Two stop Gmail from throwing styles away over a shadow color it can't read ([#3951](https://github.com/resend/react-email/pull/3951), [#3954](https://github.com/resend/react-email/pull/3954)). One stops a shadow color it can't convert from breaking the whole render ([#3988](https://github.com/resend/react-email/pull/3988)).
 - One in the preview server: uploading a template updates the existing one instead of creating a duplicate ([#3572](https://github.com/resend/react-email/pull/3572)).
 
 **Supabase**
